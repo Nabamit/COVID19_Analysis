@@ -43,7 +43,8 @@ COVID19_Analysis/
 ├── Dashboard/
 │   ├── dashboard.md                       What is in this folder and how to open it
 │   ├── covid_analysis.ipynb               Full story: explanations, data checks and charts
-│   ├── dashboard.html                     Interactive dashboard
+│   ├── dashboard.html                     Interactive dashboard with slicers
+│   ├── dashboard_data.js                  Numbers used by the dashboard
 │   └── outputs/                           Every chart as PNG and HTML
 ├── Report/
 │   └── covid19_report.pdf                 Full report
@@ -83,7 +84,7 @@ The analysis looks at one column at a time, then two together, then three or mor
 
 **Where:** [Dashboard/dashboard.html](Dashboard/dashboard.html) | **Details:** [Dashboard/dashboard.md](Dashboard/dashboard.md)
 
-The dashboard has ten interactive charts, including a world map that moves through time. [Open it here](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html). The notebook [covid_analysis.ipynb](Dashboard/covid_analysis.ipynb) checks the data and makes every chart.
+The dashboard fits on one screen and has three pages: World, United States, and Waves and delay. Slicers change the measure, date, continent, country and state. [Open it here](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html). The notebook [covid_analysis.ipynb](Dashboard/covid_analysis.ipynb) checks the data and makes every chart.
 
 ![World map of COVID-19 cases per million people](Dashboard/outputs/06_world_map.png)
 

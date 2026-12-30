@@ -1,20 +1,41 @@
 # Dashboard
 
-This folder tells the full story in one notebook and one interactive page.
+This folder tells the full story in one notebook and one interactive dashboard with slicers.
 
 | File | What it is |
 |---|---|
 | [covid_analysis.ipynb](covid_analysis.ipynb) | Notebook with explanations, data checks, charts and tests |
-| [dashboard.html](dashboard.html) | Interactive dashboard with ten charts on one page |
+| [dashboard.html](dashboard.html) | Interactive dashboard that fits on one screen |
+| [dashboard_data.js](dashboard_data.js) | The numbers behind the dashboard, made by the notebook |
 | [outputs](outputs) | Every chart as a picture (PNG) and as an interactive page (HTML) |
 
 ## How to open the dashboard
 
 **[Open the live dashboard](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html)**
 
-You can also download [dashboard.html](dashboard.html) and open it in your browser. You need an internet connection, because the chart library and maps load from the web.
+You can also download `dashboard.html` and `dashboard_data.js` into the same folder, and open `dashboard.html` in your browser. You need an internet connection, because the chart library and maps load from the web.
 
-Move the mouse over a chart to see the exact numbers.
+Move the mouse over a chart to see the numbers.
+
+### Pages
+
+| Page | What it shows |
+|---|---|
+| World | Main numbers, map, top 10 countries, trend, years and continents |
+| United States | Main numbers, state map, top 10 states, trend and county map |
+| Waves and delay | Months, early growth, delay from cases to deaths, and India's two waves |
+
+### Slicers
+
+| Slicer | What it does |
+|---|---|
+| Measure | Cases, deaths, or fatality (deaths per 100 cases) |
+| Show as | Total numbers, or numbers for the size of the population |
+| Date | One year, or any months from and to |
+| Continent | Shows one continent |
+| Country or state | Compares up to four places. You can also click them on the map or the top 10 chart |
+
+The dashboard counts corrections, so its year totals can be slightly lower than in the notebook. For example, 2020 has 83.8 million cases here and 83.9 million in the notebook.
 
 ## Charts
 
