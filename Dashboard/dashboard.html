@@ -4,103 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COVID-19 Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root { --navy: #0e2a4d; --blue: #257de0; --ink: #191919; --mute: #55606e; --line: #d9dfe7; --canvas: #e9edf3; }
+:root { --navy: #1f4a75; --ink: #1d2f49; --mute: #59657a; --line: #e6ded6; --canvas: #efe9e3; --side: #f5f0eb; --card: #fffdfb; --tint: #e9f0f5; --shadow: 0 1px 2px rgb(92 72 52 / .10), 0 5px 14px rgb(92 72 52 / .09); }
 * { box-sizing: border-box; }
-body { margin: 0; font: 13px/1.35 "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--canvas); }
-.app { height: 100vh; min-height: 640px; display: grid; grid-template: 46px minmax(0, 1fr) / 212px minmax(0, 1fr); }
+body { margin: 0; font: 13px/1.35 Figtree, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--canvas); }
+button, select, input { font: inherit; color: inherit; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app { height: 100vh; min-height: 640px; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
 
-header { grid-column: 1 / -1; display: flex; align-items: stretch; gap: 28px; padding: 0 16px; background: var(--navy); color: white; }
-h1 { margin: 0; align-self: center; font-size: 18px; font-weight: 600; white-space: nowrap; }
-nav { display: flex; }
-nav button { border: 0; border-bottom: 3px solid transparent; padding: 3px 16px 0; background: none; color: #c9d6e8; font: inherit; font-size: 14px; cursor: pointer; }
-nav button:hover { color: white; }
-nav button[aria-pressed=true] { color: white; border-color: #6fb0f7; background: #1b3d68; }
-header a { margin-left: auto; align-self: center; color: #c9d6e8; white-space: nowrap; }
-
-aside { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: white; border-right: 1px solid var(--line); min-height: 0; overflow-y: auto; }
+aside { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px; background: var(--side); border-right: 1px solid var(--line); min-height: 0; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; line-height: 1.15; }
+.brand svg { width: 36px; height: 36px; color: #0f8a82; stroke-width: 1.5; }
+nav { display: grid; gap: 3px; }
+nav button { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border: 0; border-radius: 11px; background: none; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
+nav button:hover { background: #e8e1da; }
+nav button[aria-pressed=true] { background: var(--navy); color: white; font-weight: 600; box-shadow: 0 3px 8px rgb(31 74 117 / .28); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-legend, .label { padding: 0; margin-bottom: 5px; font-weight: 600; }
-.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #b9c4d2; border-radius: 4px; overflow: hidden; }
-.seg button { border: 0; border-left: 1px solid #b9c4d2; padding: 5px 2px; background: white; font: inherit; font-size: 12px; cursor: pointer; }
-.seg button:first-child { border-left: 0; }
-.seg button:hover { background: #eef5fe; }
-.seg button[aria-pressed=true] { background: var(--blue); color: white; }
-.seg button:disabled { color: #9aa4b1; background: #f4f6f9; cursor: default; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-select, input[type=search] { width: 100%; padding: 5px; border: 1px solid #b9c4d2; border-radius: 4px; background: white; font: inherit; font-size: 12px; }
-.places { flex: 1 1 170px; min-height: 170px; display: flex; flex-direction: column; }
-.places small { color: var(--mute); }
-.list { flex: 1; min-height: 0; margin-top: 6px; border: 1px solid var(--line); border-radius: 4px; overflow-y: auto; }
-.list label { display: flex; align-items: center; gap: 7px; padding: 3px 7px; cursor: pointer; }
-.list label:hover { background: #eef5fe; }
-.list input { margin: 0; accent-color: var(--blue); }
-.list i { width: 10px; height: 10px; border-radius: 2px; margin-left: auto; flex: none; }
-.reset { padding: 7px; border: 1px solid var(--blue); border-radius: 4px; background: white; color: #1757ac; font: inherit; font-weight: 600; cursor: pointer; }
-.reset:hover { background: #eef5fe; }
-button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #f0a020; outline-offset: 1px; }
+legend, .label { display: flex; align-items: center; gap: 7px; padding: 0; margin-bottom: 5px; font-weight: 600; }
+legend svg.i, .label svg.i { width: 15px; height: 15px; color: #0f8a82; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border-radius: 10px; background: #e6dfd8; }
+.seg button { border: 0; border-radius: 8px; padding: 5px 4px; background: none; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.seg button:hover { background: #f3ede7; }
+.seg button[aria-pressed=true] { background: var(--navy); color: white; font-weight: 600; }
+.seg button:disabled { color: #8d8f96; background: none; cursor: default; }
+select, input[type=search] { width: 100%; padding: 6px 8px; border: 1px solid #d5ccc3; border-radius: 9px; background: var(--card); font-size: 12.5px; }
+.places { flex: 1 1 150px; min-height: 150px; display: flex; flex-direction: column; }
+.places small { margin-top: 3px; color: var(--mute); }
+.list { flex: 1; min-height: 0; margin-top: 6px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
+.list label { display: flex; align-items: center; gap: 7px; padding: 3px 8px; cursor: pointer; }
+.list label:hover { background: var(--tint); }
+.list input { margin: 0; accent-color: var(--navy); }
+.list i { width: 10px; height: 10px; border-radius: 50%; margin-left: auto; flex: none; }
+.reset { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border: 0; border-radius: 11px; background: #3f719c; color: white; font-weight: 600; cursor: pointer; }
+.reset:hover { background: var(--navy); }
+.reset svg.i { width: 15px; height: 15px; }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #df6d52; outline-offset: 2px; }
 
-main { min-width: 0; min-height: 0; padding: 10px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
-.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-.card, .tile { background: white; border: 1px solid var(--line); border-radius: 4px; }
-.card { padding: 7px 12px; }
-.card span { color: var(--mute); font-size: 12px; }
-.card b { display: block; font-size: 21px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
-.page { display: grid; gap: 10px; min-height: 0; }
-.page[hidden], .cards[hidden], fieldset[hidden], .places[hidden] { display: none; }
-#world { grid-template: 1.12fr 1fr / repeat(12, minmax(0, 1fr)); }
-#us { grid-template: 1.12fr 1fr / repeat(12, minmax(0, 1fr)); }
+main { min-width: 0; min-height: 0; padding: 14px 18px 8px; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; }
+h1 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+header p { margin: 1px 0 0; color: var(--mute); }
+#dateBox { display: flex; align-items: center; gap: 8px; padding: 5px 8px 5px 12px; border-radius: 13px; background: var(--card); box-shadow: var(--shadow); }
+#dateBox > svg { color: var(--navy); }
+#dateBox .seg { min-width: 250px; } #dateBox select { width: 98px; } #dateBox label { display: flex; align-items: center; gap: 5px; color: var(--mute); }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.card, .tile { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
+.card { padding: 10px 12px 9px; }
+.card div { display: flex; align-items: center; gap: 9px; font-weight: 500; line-height: 1.15; min-height: 32px; }
+.card div svg.i { width: 32px; height: 32px; padding: 6.5px; border-radius: 9px; }
+.card b { display: block; margin-top: 3px; font-size: 25px; line-height: 1.15; font-weight: 700; white-space: nowrap; text-align: center; }
+.card span { display: block; font-size: 12px; color: var(--mute); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card span.up { color: #b8432b; font-weight: 600; } .card span.down { color: #0b7a72; font-weight: 600; }
+.page { flex: 1; display: grid; gap: 12px; min-height: 0; }
+.page[hidden], .cards[hidden], fieldset[hidden], #dateBox[hidden] { display: none; }
+#world, #us { grid-template: 1.1fr 1fr / repeat(12, minmax(0, 1fr)); }
 #insights { grid-template: 1fr 1fr / repeat(2, minmax(0, 1fr)); }
-.w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w8 { grid-column: span 8; }
-.tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 8px 10px 4px; }
-.tile h2 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w5 { grid-column: span 5; } .w7 { grid-column: span 7; }
+.tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 11px 14px 6px; overflow: hidden; }
+.tile h2 { margin: 0; font-size: 14.5px; font-weight: 700; }
 .tile p { margin: 0; color: var(--mute); font-size: 12px; }
 .plot { flex: 1; min-height: 0; min-width: 0; }
+.donut { flex: 1; display: flex; align-items: center; gap: 6px; min-height: 0; } .donut .plot { height: 100%; }
+#legend { flex: 0 0 158px; } #legend:empty { display: none; }
+#legend button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 3px 6px; border: 0; border-radius: 7px; background: none; text-align: left; cursor: pointer; }
+#legend button:hover, #legend button[aria-pressed=true] { background: var(--tint); }
+#legend i { width: 10px; height: 10px; border-radius: 50%; } #legend b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 table { width: 100%; margin: auto 0; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 1.3vh 8px; border-bottom: 1px solid var(--line); text-align: right; }
-th:first-child { text-align: left; font-weight: 400; color: var(--mute); }
-thead th { font-weight: 600; }
-footer { color: var(--mute); font-size: 12px; }
-footer a { color: #1757ac; }
+th, td { padding: 1.15vh 12px; border-bottom: 1px solid var(--line); text-align: right; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { text-align: left; font-weight: 500; color: var(--mute); }
+thead th { font-weight: 600; background: #f3eee9; border: 0; } thead th:first-child { border-radius: 9px 0 0 9px; } thead th:last-child { border-radius: 0 9px 9px 0; }
+footer { color: var(--mute); font-size: 11.5px; }
+footer a { color: var(--navy); }
 
+@media (max-width: 1240px) and (min-width: 901px) { header p { display: none; } #dateBox .seg { min-width: 220px; } h1 { font-size: 19px; } }
 @media (max-width: 900px) {
   .app { height: auto; display: block; }
-  header { flex-wrap: wrap; gap: 4px 16px; padding: 10px 12px 0; } header a { display: none; } nav { width: 100%; } nav button { padding: 8px 10px; }
-  aside { border-right: 0; } .list { max-height: 150px; } .places { min-height: 0; }
-  main { display: block; } .cards { grid-template-columns: 1fr 1fr; margin-bottom: 10px; } .page { display: block; }
-  .tile { height: 330px; margin-bottom: 10px; }
+  aside { border-right: 0; } .list { max-height: 150px; } .places { min-height: 0; } nav { grid-template-columns: repeat(3, 1fr); } nav button { flex-direction: column; gap: 4px; font-size: 12px; text-align: center; padding: 8px 4px; }
+  main { display: block; } header { display: block; margin-bottom: 12px; } #dateBox { flex-wrap: wrap; margin-top: 10px; } #dateBox .seg { flex: 1; }
+  .cards { grid-template-columns: 1fr 1fr; margin-bottom: 12px; } .page { display: block; }
+  .tile { height: 330px; margin-bottom: 12px; }
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <h1>COVID-19 Dashboard</h1>
-    <nav id="pages"></nav>
-    <a href="https://github.com/Nabamit/COVID19_Analysis">Project on GitHub</a>
-  </header>
   <aside>
-    <fieldset><legend>Measure</legend><div class="seg" id="measure"></div></fieldset>
-    <fieldset id="unitBox"><legend>Show as</legend><div class="seg" id="unit"></div></fieldset>
-    <fieldset id="dateBox"><legend>Date</legend><div class="seg" id="year"></div>
-      <div class="two"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div></fieldset>
-    <fieldset id="continentBox"><label><span class="label" style="display:block">Continent</span><select id="continent"></select></label></fieldset>
+    <div class="brand"><svg class="i" data-i="virus"></svg><span>COVID-19<br>Dashboard</span></div>
+    <nav id="pages" aria-label="Pages"></nav>
+    <fieldset><legend><svg class="i" data-i="gauge"></svg>Measure</legend><div class="seg" id="measure"></div></fieldset>
+    <fieldset id="unitBox"><legend><svg class="i" data-i="people"></svg>Show as</legend><div class="seg" id="unit"></div></fieldset>
+    <fieldset id="continentBox"><label><span class="label"><svg class="i" data-i="map"></svg>Continent</span><select id="continent"></select></label></fieldset>
     <div class="places">
-      <label class="label" for="search" id="placeLabel">Country</label>
+      <label class="label" for="search"><svg class="i" data-i="pin"></svg><span id="placeLabel">Country</span></label>
       <input type="search" id="search" placeholder="Search">
       <div class="list" id="list"></div>
       <small id="hint">Choose up to 4 to compare</small>
     </div>
-    <button class="reset" id="reset">Clear all filters</button>
+    <button class="reset" id="reset"><svg class="i" data-i="reset"></svg>Clear all filters</button>
   </aside>
   <main>
+    <header>
+      <div><h1 id="heading"></h1><p id="subheading"></p></div>
+      <div id="dateBox"><svg class="i" data-i="calendar"></svg><div class="seg" id="year" role="group" aria-label="Year"></div>
+        <label>From<select id="from"></select></label><label>to<select id="to"></select></label></div>
+    </header>
     <div class="cards" id="cards"></div>
     <div class="page" id="world">
       <div class="tile w7"><h2 id="tMap"></h2><p>Click a country to select it. Darkest: the top 5%</p><div class="plot" id="pMap"></div></div>
       <div class="tile w5"><h2 id="tTop"></h2><p id="sTop"></p><div class="plot" id="pTop"></div></div>
-      <div class="tile w6"><h2 id="tTrend"></h2><p id="sTrend"></p><div class="plot" id="pTrend"></div></div>
+      <div class="tile w5"><h2 id="tTrend"></h2><p id="sTrend"></p><div class="plot" id="pTrend"></div></div>
       <div class="tile w3"><h2 id="tYear"></h2><p id="sYear"></p><div class="plot" id="pYear"></div></div>
-      <div class="tile w3"><h2 id="tCont"></h2><p>Click a bar to filter</p><div class="plot" id="pCont"></div></div>
+      <div class="tile w4"><h2 id="tCont"></h2><p>Click a continent to filter</p><div class="donut"><div class="plot" id="pCont"></div><div id="legend"></div></div></div>
     </div>
     <div class="page" id="us" hidden>
       <div class="tile w7"><h2 id="uMapT"></h2><p>Click a state to select it. Darkest: the top 5%</p><div class="plot" id="uMap"></div></div>
@@ -114,7 +131,7 @@ footer a { color: #1757ac; }
       <div class="tile"><h2>How long after cases do deaths follow?</h2><p id="sLag">Days with the best match, September 2020 to June 2021</p><div class="plot" id="pLag"></div></div>
       <div class="tile"><h2>India: Delta was deadlier than Omicron</h2><p>Not changed by the filters</p><div id="india" style="flex:1;display:flex"></div></div>
     </div>
-    <footer>Data: <a href="https://github.com/CSSEGISandData/COVID-19">Johns Hopkins University (CSSE)</a>, CC BY 4.0, cleaned for this project. 22 January 2020 to 9 March 2023. Recorded cases and deaths only. By Nabamit Dutta</footer>
+    <footer>Data: <a href="https://github.com/CSSEGISandData/COVID-19">Johns Hopkins University (CSSE)</a>, CC BY 4.0, cleaned for this project. 22 January 2020 to 9 March 2023. Recorded cases and deaths only. By Nabamit Dutta. <a href="https://github.com/Nabamit/COVID19_Analysis">Project on GitHub</a></footer>
   </main>
 </div>
 <script src="https://cdn.plot.ly/plotly-4.4.0.min.js" charset="utf-8"></script>
@@ -122,8 +139,28 @@ footer a { color: #1757ac; }
 <script>
 "use strict";
 const D = window.COVID, N = D.days, $ = id => document.getElementById(id);
-const BLUES = [[0, "#eef5fe"], [.25, "#cce3fd"], [.5, "#84b9f3"], [.75, "#257de0"], [1, "#0e3d7e"]];
-const COLORS = ["#257de0", "#e0591b", "#0a9a7c", "#8a4fc7"], BLUE = COLORS[0], PALE = "#b9cbe0", INK = "#191919", GREY = "#e3e6ea";
+const BLUES = [[0, "#e9eff0"], [.25, "#bcd7da"], [.5, "#7db2bd"], [.75, "#3c7da0"], [1, "#1b4169"]];
+const COLORS = ["#24598c", "#df6d52", "#0f9d94", "#8f3f74"], BLUE = COLORS[0], PEAK = COLORS[1], PALE = "#cdd3d9", INK = "#1d2f49", GREY = "#e3dcd5", CARD = "#fffdfb";
+const CONT = { Europe: "#24598c", Asia: "#1aa39a", "North America": "#8f3f74", "South America": "#e58a5f", Oceania: "#5f86d6", Africa: "#c9566b" };
+/* Icons drawn for this dashboard (24 x 24 lines) */
+const ICONS = {
+  virus: '<circle cx="12" cy="12" r="5.2"/><path d="M12 6.8V3M12 21v-3.8M6.8 12H3M21 12h-3.8M8.3 8.3 5.6 5.6M18.4 18.4l-2.7-2.7M15.7 8.3l2.7-2.7M5.6 18.4l2.7-2.7M10.8 3h2.4M10.8 21h2.4M3 10.8v2.4M21 10.8v2.4"/><circle cx="10.4" cy="11" r=".6"/><circle cx="13.6" cy="13.2" r=".6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/>',
+  flag: '<path d="M5 21V4M5 4h14l-2.5 4.5L19 13H5"/>',
+  waves: '<path d="M2 17c3 0 3-10 6-10s3 10 6 10 2.6-6 4.4-6S20.500 17 22 17M2 21h20"/>',
+  gauge: '<path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.200"/>',
+  people: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c2 .8 3 2.700 3 5.500"/>',
+  map: '<path d="M3 6l6-2.500 6 2.500 6-2.500V18l-6 2.500L9 18l-6 2.500zM9 3.500V18M15 6v14.500"/>',
+  pin: '<path d="M12 21.500c4.500-5 7-8.500 7-12a7 7 0 0 0-14 0c0 3.500 2.500 7 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  reset: '<path d="M4 4v6h6M4.500 10A8 8 0 1 1 4 14"/>',
+  calendar: '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+  ribbon: '<path d="M7 21.500 15.500 8.500c1.500-2.500 0-6-3.500-6S7 6 8.500 8.500L17 21.500"/>',
+  pulse: '<path d="M12 20.500C6 16 3 12.700 3 9a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 3.700-3 7-9 11.500z"/><path d="M6.500 12h3l1.500-3 2 5 1.300-2h3.200"/>',
+  mask: '<path d="M6 8.500c2 0 4-1.500 6-1.500s4 1.500 6 1.500V14c0 3-3 5-6 5s-6-2-6-5zM6 10H3.500c-1 0-1.500 4.500 2.700 5M18 10h2.500c1 0 1.500 4.500-2.700 5M9 11.500h6M9 14.500h6"/>',
+  peak: '<path d="M2.500 20 10 7l4 6.500 2-3L21.500 20zM10 7V2.500l4 1.500-4 1.500"/>'
+};
+const icon = (n, style = "") => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${style}>${ICONS[n]}</svg>`;
+document.querySelectorAll("[data-i]").forEach(e => { e.setAttribute("viewBox", "0 0 24 24"); e.setAttribute("aria-hidden", "true"); e.innerHTML = ICONS[e.dataset.i]; });
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dates = Array.from({ length: N }, (_, i) => new Date(Date.UTC(2020, 0, 22 + i)).toISOString().slice(0, 10));
 const months = []; // every month with its first and last day number
@@ -189,23 +226,23 @@ function daily(ps) {
 }
 
 /* ---------- charts ---------- */
-const FONT = { family: "Segoe UI, Arial, sans-serif", size: 12, color: INK };
+const FONT = { family: "Figtree, Segoe UI, Arial, sans-serif", size: 12, color: INK };
 function draw(id, data, layout, click) {
   const el = $(id), first = !el.data;
-  Plotly.react(el, data, Object.assign({ font: FONT, margin: { l: 44, r: 12, t: 8, b: 26 }, paper_bgcolor: "white", plot_bgcolor: "white", showlegend: false, autosize: true, hoverlabel: { font: FONT, bgcolor: "white" } }, layout),
+  Plotly.react(el, data, Object.assign({ font: FONT, margin: { l: 44, r: 12, t: 8, b: 26 }, paper_bgcolor: CARD, plot_bgcolor: CARD, barcornerradius: 5, showlegend: false, autosize: true, hoverlabel: { font: FONT, bgcolor: CARD } }, layout),
     { displayModeBar: false, responsive: true, scrollZoom: false });
   if (first && click) el.on("plotly_click", e => click(e.points[0]));
 }
-const axis = more => Object.assign({ gridcolor: "#ebeef2", zeroline: false, automargin: true }, more);
+const axis = more => Object.assign({ gridcolor: "#ece5de", zeroline: false, automargin: true }, more);
 function mapChart(id, places, geo, key, more) {
   const [a, b] = range(), rows = places.map(p => ({ p, v: value([p], a, b) })).filter(r => r.v != null);
   const sorted = rows.map(r => r.v).sort((x, y) => x - y), top = sorted[Math.floor(sorted.length * .95)] || 1;
   const trace = (rs, line) => Object.assign({ type: "choropleth", locations: rs.map(r => r.p[key]), z: rs.map(r => r.v), customdata: rs.map(r => r.p.n), text: rs.map(r => `${r.p.n}: ${show(r.v)}`),
     hovertemplate: "%{text}<extra></extra>", zmin: 0, zmax: top, colorscale: BLUES, marker: { line } }, more);
   const picked = rows.filter(r => selected().includes(r.p.n));
-  draw(id, [Object.assign(trace(rows, { color: "white", width: .5 }), { colorbar: { thickness: 10, len: .85, x: 1, tickfont: { size: 11 }, tickformat: S.measure === "cfr" ? "" : "~s", outlinewidth: 0 } }),
-    Object.assign(trace(picked, { color: "#e08600", width: 2.5 }), { showscale: false })],
-    { margin: { l: 0, r: 0, t: 0, b: 0 }, geo: Object.assign({ showframe: false, showcoastlines: false, showland: true, landcolor: GREY, bgcolor: "white", showlakes: false }, geo) }, pt => toggle(pt.customdata));
+  draw(id, [Object.assign(trace(rows, { color: CARD, width: .5 }), { colorbar: { thickness: 10, len: .85, x: 1, tickfont: { size: 11 }, tickformat: S.measure === "cfr" ? "" : "~s", outlinewidth: 0 } }),
+    Object.assign(trace(picked, { color: "#df6d52", width: 2.5 }), { showscale: false })],
+    { margin: { l: 0, r: 0, t: 0, b: 0 }, geo: Object.assign({ showframe: false, showcoastlines: false, showland: true, landcolor: GREY, bgcolor: CARD, showlakes: false }, geo) }, pt => toggle(pt.customdata));
 }
 function topChart(id, places) {
   const [a, b] = range();
@@ -221,21 +258,32 @@ function trendChart(id, titleId, subId) {
   const lines = sel.length ? sel.map(n => ({ n, y: daily(all.filter(p => p.n === n)), c: color(n) })) : [{ n: groupName(), y: daily(group()), c: BLUE }];
   $(titleId).textContent = (S.measure === "cfr" ? "Deaths per 100 cases over time" : `New ${S.measure} a day` + (useRate() ? " " + perName() : "")) + (sel.length > 1 ? "" : ": " + groupName());
   $(subId).textContent = S.measure === "cfr" ? "Last 30 days. High points can come from old deaths reported late" : "7-day average";
-  draw(id, lines.map(l => ({ type: "scatter", mode: "lines", name: l.n, x: dates.slice(a, b + 1), y: l.y.slice(a, b + 1), line: { color: l.c, width: 2 }, hovertemplate: (S.measure === "cfr" ? "%{y:.2f}" : useRate() ? "%{y:,.1f}" : "%{y:,.0f}") + (sel.length > 1 ? "" : "<extra></extra>") })),
+  draw(id, lines.map(l => ({ type: "scatter", mode: "lines", name: l.n, x: dates.slice(a, b + 1), y: l.y.slice(a, b + 1), line: { color: l.c, width: 2.2 }, ...(lines.length === 1 ? { fill: "tozeroy", fillgradient: { type: "vertical", colorscale: [[0, l.c + "0d"], [1, l.c + "73"]] } } : {}), hovertemplate: (S.measure === "cfr" ? "%{y:.2f}" : useRate() ? "%{y:,.1f}" : "%{y:,.0f}") + (sel.length > 1 ? "" : "<extra></extra>") })),
     { hovermode: "x unified", showlegend: sel.length > 1, legend: { orientation: "h", x: 0, y: 1.02, yanchor: "bottom" }, margin: { l: 44, r: 12, t: sel.length > 1 ? 24 : 8, b: 26 }, xaxis: axis({ showgrid: false, hoverformat: "%d %b %Y" }), yaxis: axis({ rangemode: "tozero", tickformat: S.measure === "cfr" || useRate() ? "" : "~s" }) });
 }
 function columns(id, names, values, more, click) {
   draw(id, [Object.assign({ type: "bar", x: names, y: values, text: values.map(show), textposition: "outside", cliponaxis: false, marker: { color: BLUE }, hovertemplate: "%{x}: %{text}<extra></extra>" }, more)],
-    { margin: { l: 8, r: 8, t: 20, b: 26 }, bargap: .3, xaxis: axis({ showgrid: false, type: "category" }), yaxis: { visible: false, rangemode: "tozero" } }, click);
+    { margin: { l: 8, r: 8, t: 20, b: id === "pLag" ? 38 : 26 }, bargap: .3, xaxis: axis({ showgrid: false, type: "category" }), yaxis: { visible: false, rangemode: "tozero" } }, click);
 }
 function cards() {
   const [a, b] = range(), g = group(), c = Math.max(0, sum(g, p => cases(p, a, b))), d = Math.max(0, sum(g, p => deaths(p, a, b))), h = g.filter(p => p.t), people = sum(h, p => p.p), rate = f => people ? Math.max(0, sum(h, p => f(p, a, b))) / people * per() : null;
   const keep = [S.measure, S.unit]; S.unit = "total"; if (S.measure === "cfr") S.measure = "cases";
   const y = daily(g), what = S.measure; [S.measure, S.unit] = keep;
   let peak = -1; for (let i = a; i <= b; i++) if (y[i] != null && (peak < 0 || y[i] > y[peak])) peak = i;
-  const size = isUS() ? "100,000" : "million", k = v => short(v);
-  $("cards").innerHTML = [["Cases", k(c)], ["Deaths", k(d)], ["Deaths per 100 cases", c ? (d / c * 100).toFixed(2) : "–"], [`Cases per ${size} people`, k(rate(cases))],
-    [`Deaths per ${size} people`, k(rate(deaths))], [`Peak day for ${what}`, peak >= 0 && y[peak] > 0 ? dayName(dates[peak]) : "–"]].map(([t, v]) => `<div class="card"><span>${t}</span><b>${v}</b></div>`).join("");
+  const k = v => short(v);
+  /* Small line under the number: change from the same number of days before, or a short fact */
+  const len = b - a + 1, back = a - len >= -21, a0 = Math.max(0, a - len), was = f => Math.max(0, sum(g, p => f(p, a0, a - 1)));
+  const change = (now, old) => { if (!back || !(old > 0)) return null; const q = (now / old - 1) * 100; return Math.abs(q) > 999 ? null : [`${q >= 0 ? "▲" : "▼"} ${Math.abs(q).toFixed(0)}% from ${len} days before`, q >= 0 ? "up" : "down"]; };
+  const base = isUS() ? D.states : D.countries, whole = !selected().length && (isUS() || S.continent === "All"), bp = sum(base, p => p.t ? p.p : 0);
+  const compare = f => whole ? (() => { const t = (isUS() ? states : countries).filter(p => p.cc[N] >= 1e4).map(p => [p.n, f(p, a, b) / p.p]).sort((x, y) => y[1] - x[1])[0]; return ["Highest: " + t[0]]; })() : [(isUS() ? "US average: " : "World average: ") + k(sum(base.filter(p => p.t), p => f(p, a, b)) / bp * per())];
+  const c0 = a > 0 ? was(cases) : 0, d0 = a > 0 ? was(deaths) : 0, unit = isUS() ? "100k" : "million";
+  const list = [["virus", "#dbe7f1", "#24598c", "Cases", k(c), change(c, c0) || [k(c / len) + " a day on average"]],
+    ["ribbon", "#f0dfe9", "#8f3f74", "Deaths", k(d), change(d, d0) || [k(d / len) + " a day on average"]],
+    ["pulse", "#fbe1da", "#b8432b", "Deaths per 100 cases", c ? (d / c * 100).toFixed(2) : "–", (c0 && d0 && change(d / c, d0 / c0)) || [d > 0 ? `1 death in ${Math.round(c / d)} cases` : "No deaths"]],
+    ["mask", "#d5efec", "#0b7a72", "Cases per " + unit, k(rate(cases)), compare(cases)],
+    ["people", "#e3e6f3", "#4a5fa5", "Deaths per " + unit, k(rate(deaths)), compare(deaths)],
+    ["peak", "#fbe9d8", "#a45a1c", `Peak day for ${what}`, peak >= 0 && y[peak] > 0 ? dayName(dates[peak]) : "–", [peak >= 0 ? k(y[peak]) + ` ${what} (7-day avg)` : ""]]];
+  $("cards").innerHTML = list.map(([i, bg, fg, t, v, [n, cl = ""]]) => `<div class="card"><div>${icon(i, `style="background:${bg};color:${fg}"`)}${t}</div><b>${v}</b><span class="${cl}" title="${n}">${n}</span></div>`).join("");
 }
 const period = () => S.a === 0 && S.b === months.length - 1 ? "Whole period" : S.a === S.b ? monthName(months[S.a].k) : monthName(months[S.a].k) + " to " + monthName(months[S.b].k);
 const needs = () => S.measure === "cfr" || useRate() ? ". At least 10,000 cases" : "";
@@ -250,13 +298,23 @@ function drawWorld() {
   topChart("pTop", places);
   trendChart("pTrend", "tTrend", "sTrend");
   const g = group(), years = ["2020", "2021", "2022", "2023"].map(y => { const i = months.findIndex(m => m.k.startsWith(y)); return { y, a: Math.max(i, S.a), b: Math.min(i + months.filter(m => m.k.startsWith(y)).length - 1, S.b) }; }).filter(r => r.a <= r.b);
-  $("tYear").textContent = title() + " by year"; $("sYear").textContent = groupName() + (S.b === months.length - 1 ? ". 2023 ends on 9 March" : "");
-  columns("pYear", years.map(r => r.y), years.map(r => value(g, months[r.a].a, months[r.b].b, true)));
+  $("tYear").textContent = title() + " by year";
+  const yv = years.map(r => value(g, months[r.a].a, months[r.b].b, true)), high = Math.max(...yv);
+  columns("pYear", years.map(r => r.y), yv, { marker: { color: yv.map(v => yv.length > 1 && v === high ? PEAK : BLUE) }, width: yv.length === 1 ? .3 : undefined });
+  $("sYear").textContent = groupName() + (yv.length > 1 ? ". Coral: highest" : "") + (S.b === months.length - 1 ? ". 2023 to 9 March" : "");
   const cont = D.continents.map(n => ({ n, v: value(countries.filter(p => p.g === n), a, b, true) })).sort((x, y) => x.v - y.v);
   $("tCont").textContent = title() + " by continent";
-  draw("pCont", [{ type: "bar", orientation: "h", y: cont.map(r => r.n), x: cont.map(r => r.v), customdata: cont.map(r => r.n), text: cont.map(r => show(r.v)), textposition: "outside", cliponaxis: false,
-    marker: { color: cont.map(r => S.continent === "All" || S.continent === r.n ? BLUE : PALE) }, hovertemplate: "%{y}: %{text}<extra></extra>" }],
-    { margin: { l: 10, r: 46, t: 4, b: 6 }, bargap: .3, xaxis: { visible: false, rangemode: "tozero" }, yaxis: axis({ showgrid: false, ticksuffix: " " }) }, pt => { S.continent = S.continent === pt.customdata ? "All" : pt.customdata; S.world = []; update(); });
+  const pickCont = n => { S.continent = S.continent === n ? "All" : n; S.world = []; update(); };
+  $("legend").innerHTML = "";
+  if (S.measure !== "cfr" && !useRate()) { // parts of a whole: donut
+    const parts = Object.keys(CONT).map(n => cont.find(q => q.n === n)), all = sum(parts, q => q.v), fade = n => S.continent === "All" || S.continent === n ? CONT[n] : CONT[n] + "40";
+    draw("pCont", [{ type: "pie", hole: .62, sort: false, direction: "clockwise", labels: parts.map(q => q.n), values: parts.map(q => q.v), text: parts.map(q => show(q.v)), textinfo: "none", marker: { colors: parts.map(q => fade(q.n)), line: { color: CARD, width: 2 } }, hovertemplate: "%{label}: %{text} (%{percent})<extra></extra>" }],
+      { margin: { l: 4, r: 4, t: 6, b: 8 }, annotations: [{ text: `<b>${show(all)}</b>`, x: .5, y: .5, showarrow: false, font: { size: 15 } }] }, pt => pickCont(pt.label || pt.customdata));
+    parts.forEach(q => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", S.continent === q.n); b.innerHTML = `<i style="background:${CONT[q.n]}"></i>${q.n}<b>${all ? (q.v / all * 100).toFixed(q.v / all < .1 ? 1 : 0) : 0}%</b>`; b.onclick = () => pickCont(q.n); $("legend").append(b); });
+  } else draw("pCont", [{ type: "bar", orientation: "h", y: cont.map(q => q.n), x: cont.map(q => q.v), customdata: cont.map(q => q.n), text: cont.map(q => show(q.v)), textposition: "outside", cliponaxis: false,
+    marker: { color: cont.map(q => S.continent === "All" || S.continent === q.n ? CONT[q.n] : CONT[q.n] + "40") }, hovertemplate: "%{y}: %{text}<extra></extra>" }],
+    { margin: { l: 10, r: 46, t: 4, b: 6 }, bargap: .35, annotations: [], xaxis: { visible: false, rangemode: "tozero" }, yaxis: axis({ showgrid: false, ticksuffix: " " }) }, pt => pickCont(pt.label || pt.customdata));
+  Plotly.Plots.resize("pCont");
 }
 function drawUS() {
   $("uMapT").textContent = title() + " by state";
@@ -267,7 +325,7 @@ function drawUS() {
   const rows = D.counties.filter(r => !S.us.length || S.us.includes(D.countyStates[r[1]]));
   draw("uCounty", [{ type: "choropleth", geojson: "https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json", locations: rows.map(r => r[0]), z: rows.map(r => r[3]), text: rows.map(r => r[2] + ", " + D.countyStates[r[1]]),
     hovertemplate: "%{text}: %{z}<extra></extra>", zmin: 0, zmax: 800, colorscale: BLUES, marker: { line: { width: 0 } }, colorbar: { thickness: 10, len: .85, x: 1, tickfont: { size: 11 }, outlinewidth: 0 } }],
-    { margin: { l: 0, r: 0, t: 0, b: 0 }, geo: { scope: "usa", showlakes: false, showland: true, landcolor: GREY, bgcolor: "white" } });
+    { margin: { l: 0, r: 0, t: 0, b: 0 }, geo: { scope: "usa", showlakes: false, showland: true, landcolor: GREY, bgcolor: CARD } });
 }
 function bestDelay(p) { // correlation of 7-day averages, deaths shifted 0 to 35 days
   const avg = x => { const o = new Float64Array(N); let s = 0; for (let i = 1; i < N; i++) { s += Math.max(0, x[i]); if (i > 7) s -= Math.max(0, x[i - 7]); o[i] = s / 7; } return o; };
@@ -298,7 +356,7 @@ function drawInsights() {
   const base = ["United States", "India", "Italy", "United Kingdom", "Brazil", "South Africa", "Germany"], weak = [];
   const lag = [...new Set(S.world.concat(base))].map(n => Object.assign({ n }, bestDelay(countries.find(p => p.n === n)))).filter(r => { const ok = r.r >= .7 && r.k > 0 && r.k < 35; if (!ok) weak.push(r.n); return ok; }).sort((x, y) => y.k - x.k);
   $("sLag").textContent = "Days with the best match, September 2020 to June 2021" + (weak.length ? `. No clear delay: ${weak.join(", ")}` : "");
-  columns("pLag", lag.map(r => r.n), lag.map(r => r.k), { text: lag.map(r => r.k + " days"), marker: { color: lag.map(r => S.world.length ? color(r.n) || PALE : BLUE) }, customdata: lag.map(r => r.r.toFixed(2)), hovertemplate: "%{x}: %{text}, r = %{customdata}<extra></extra>" });
+  columns("pLag", lag.map(r => r.n.replace(" ", "<br>")), lag.map(r => r.k), { text: lag.map(r => r.k + " days"), marker: { color: lag.map(r => S.world.length ? color(r.n) || PALE : BLUE) }, customdata: lag.map(r => r.r.toFixed(2)), hovertemplate: "%{x}: %{text}, r = %{customdata}<extra></extra>" });
 
   const w = D.india;
   $("india").innerHTML = "<table><thead><tr><th></th><th>Delta</th><th>Omicron</th></tr></thead><tbody>" + w.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") + "</tbody></table>";
@@ -312,7 +370,7 @@ function toggle(n) {
 }
 function segment(id, items, on, click, off) {
   const had = $(id).contains(document.activeElement) ? [...$(id).children].indexOf(document.activeElement) : -1;
-  $(id).innerHTML = ""; items.forEach(([v, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", on(v)); b.disabled = !!off; b.onclick = () => { click(v); update(); }; $(id).append(b); });
+  $(id).innerHTML = ""; items.forEach(([v, t, i]) => { const b = document.createElement("button"); b.type = "button"; if (i) b.innerHTML = icon(i) + t; else b.textContent = t; b.setAttribute("aria-pressed", on(v)); b.disabled = !!off; b.onclick = () => { click(v); update(); }; $(id).append(b); });
   if (had >= 0) $(id).children[had].focus();
 }
 function fillList() {
@@ -323,12 +381,14 @@ function fillList() {
 }
 function update() {
   const page = S.page, ins = page === "insights";
-  segment("pages", [["world", "World"], ["us", "United States"], ["insights", "Waves and delay"]], v => v === page, v => { S.page = v; $("search").value = ""; });
+  segment("pages", [["world", "World", "globe"], ["us", "United States", "flag"], ["insights", "Waves and delay", "waves"]], v => v === page, v => { S.page = v; $("search").value = ""; });
   segment("measure", [["cases", "Cases"], ["deaths", "Deaths"], ["cfr", "Fatality"]], v => v === S.measure, v => S.measure = v);
   segment("unit", [["total", "Total"], ["rate", isUS() ? "Per 100k" : "Per million"]], v => v === S.unit && S.measure !== "cfr", v => S.unit = v, S.measure === "cfr");
   const whole = y => y === "All" ? S.a === 0 && S.b === months.length - 1 : months[S.a].k.startsWith(y) && months[S.b].k.startsWith(y) && (S.a === 0 || !months[S.a - 1].k.startsWith(y)) && (S.b === months.length - 1 || !months[S.b + 1].k.startsWith(y));
   segment("year", ["All", "2020", "2021", "2022", "2023"].map(y => [y, y]), whole, y => { const i = months.map((m, j) => [m, j]).filter(([m]) => y === "All" || m.k.startsWith(y)); S.a = i[0][1]; S.b = i[i.length - 1][1]; });
   $("from").value = S.a; $("to").value = S.b; $("continent").value = S.continent;
+  $("heading").textContent = { world: "How COVID-19 spread around the world", us: "COVID-19 in the United States", insights: "Waves, growth and delay" }[page];
+  $("subheading").textContent = ins ? "How the waves grew, and how long deaths took to follow" : groupName() + ", " + (period() === "Whole period" ? "January 2020 to March 2023" : period());
   $("unitBox").hidden = ins; $("dateBox").hidden = ins; $("continentBox").hidden = page !== "world"; $("cards").hidden = ins;
   $("placeLabel").textContent = isUS() ? "State" : "Country";
   ["world", "us", "insights"].forEach(p => $(p).hidden = p !== page);
@@ -345,6 +405,7 @@ $("continent").onchange = e => { S.continent = e.target.value; S.world = S.world
 $("search").oninput = fillList;
 $("reset").onclick = () => { S = Object.assign({ page: S.page }, start()); $("search").value = ""; update(); };
 update();
+document.fonts.ready.then(update); // draw again when the font has loaded
 </script>
 </body>
 </html>
