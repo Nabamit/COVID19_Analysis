@@ -4,6 +4,8 @@ This project studies how COVID-19 spread around the world from January 2020 to M
 
 **Tools:** Python, pandas, NumPy, matplotlib, Plotly, SciPy, Kaggle Notebooks
 
+**Live dashboard:** [Open the interactive dashboard](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html)
+
 ## Main results
 
 - The world recorded **676.6 million cases** and **6.88 million deaths**.
@@ -81,7 +83,7 @@ The analysis looks at one column at a time, then two together, then three or mor
 
 **Where:** [Dashboard/dashboard.html](Dashboard/dashboard.html) | **Details:** [Dashboard/dashboard.md](Dashboard/dashboard.md)
 
-The dashboard has ten interactive charts, including a world map that moves through time. GitHub shows HTML files as code, so download the file and open it in your browser. The notebook [covid_analysis.ipynb](Dashboard/covid_analysis.ipynb) checks the data and makes every chart.
+The dashboard has ten interactive charts, including a world map that moves through time. [Open it here](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html). The notebook [covid_analysis.ipynb](Dashboard/covid_analysis.ipynb) checks the data and makes every chart.
 
 ![World map of COVID-19 cases per million people](Dashboard/outputs/06_world_map.png)
 

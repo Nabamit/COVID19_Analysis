@@ -10,28 +10,29 @@ This folder tells the full story in one notebook and one interactive page.
 
 ## How to open the dashboard
 
-GitHub shows HTML files as code. To see the dashboard:
+**[Open the live dashboard](https://nabamit.github.io/COVID19_Analysis/Dashboard/dashboard.html)**
 
-1. Open [dashboard.html](dashboard.html) and click the **Download raw file** button.
-2. Open the downloaded file in your browser. You need an internet connection, because the chart library and maps load from the web.
+You can also download [dashboard.html](dashboard.html) and open it in your browser. You need an internet connection, because the chart library and maps load from the web.
 
 Move the mouse over a chart to see the exact numbers.
 
 ## Charts
 
+The HTML links open the live interactive charts.
+
 | No. | Chart | PNG | HTML |
 |---|---|---|---|
-| 1 | World cases and deaths by day | [PNG](outputs/01_world_waves.png) | [HTML](outputs/01_world_waves.html) |
-| 2 | Each year compared | [PNG](outputs/02_year_by_year.png) | [HTML](outputs/02_year_by_year.html) |
-| 3 | Cases and deaths by month | [PNG](outputs/03_month_heatmap.png) | [HTML](outputs/03_month_heatmap.html) |
-| 4 | Top 10 countries | [PNG](outputs/04_top_10_countries.png) | [HTML](outputs/04_top_10_countries.html) |
-| 5 | Growth after the first 100 cases | [PNG](outputs/05_days_since_100_cases.png) | [HTML](outputs/05_days_since_100_cases.html) |
-| 6 | World map of cases per million | [PNG](outputs/06_world_map.png) | [HTML](outputs/06_world_map.html) |
-| 7 | World map over time (moving) | Not available | [HTML](outputs/07_world_map_over_time.html) |
-| 8 | India: Delta and Omicron | [PNG](outputs/08_india_waves.png) | [HTML](outputs/08_india_waves.html) |
-| 9 | Delay between cases and deaths | [PNG](outputs/09_delay_cases_deaths.png) | [HTML](outputs/09_delay_cases_deaths.html) |
-| 10 | Death rates in US states | [PNG](outputs/10_us_states.png) | [HTML](outputs/10_us_states.html) |
-| 11 | Death rates in US counties | [PNG](outputs/11_us_county_map.png) | [HTML](outputs/11_us_county_map.html) |
+| 1 | World cases and deaths by day | [PNG](outputs/01_world_waves.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/01_world_waves.html) |
+| 2 | Each year compared | [PNG](outputs/02_year_by_year.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/02_year_by_year.html) |
+| 3 | Cases and deaths by month | [PNG](outputs/03_month_heatmap.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/03_month_heatmap.html) |
+| 4 | Top 10 countries | [PNG](outputs/04_top_10_countries.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/04_top_10_countries.html) |
+| 5 | Growth after the first 100 cases | [PNG](outputs/05_days_since_100_cases.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/05_days_since_100_cases.html) |
+| 6 | World map of cases per million | [PNG](outputs/06_world_map.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/06_world_map.html) |
+| 7 | World map over time (moving) | Not available | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/07_world_map_over_time.html) |
+| 8 | India: Delta and Omicron | [PNG](outputs/08_india_waves.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/08_india_waves.html) |
+| 9 | Delay between cases and deaths | [PNG](outputs/09_delay_cases_deaths.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/09_delay_cases_deaths.html) |
+| 10 | Death rates in US states | [PNG](outputs/10_us_states.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/10_us_states.html) |
+| 11 | Death rates in US counties | [PNG](outputs/11_us_county_map.png) | [HTML](https://nabamit.github.io/COVID19_Analysis/Dashboard/outputs/11_us_county_map.html) |
 
 ## Data checks
 
