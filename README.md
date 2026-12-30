@@ -2,7 +2,7 @@
 
 This project studies how COVID-19 spread around the world from January 2020 to March 2023. It starts with raw data from Johns Hopkins University, cleans it, analyses it with Python, and answers five simple questions.
 
-**Tools:** Python, pandas, NumPy, matplotlib, SciPy, Kaggle Notebooks
+**Tools:** Python, pandas, NumPy, matplotlib, Plotly, SciPy, Kaggle Notebooks
 
 ## Main results
 
@@ -38,6 +38,11 @@ COVID19_Analysis/
 ├── Analysis/
 │   ├── analyze_data.md                    Tests used and what they showed
 │   └── covid19_data_analysis.ipynb        Analysis notebook
+├── Dashboard/
+│   ├── dashboard.md                       What is in this folder and how to open it
+│   ├── covid_analysis.ipynb               Full story: explanations, data checks and charts
+│   ├── dashboard.html                     Interactive dashboard
+│   └── outputs/                           Every chart as PNG and HTML
 ├── Report/
 │   └── covid19_report.pdf                 Full report
 └── images/                                Charts used on this page
@@ -72,7 +77,15 @@ The clean totals match the raw data exactly.
 
 The analysis looks at one column at a time, then two together, then three or more. It also studies India, the delay between cases and deaths, and US states. Five hypothesis tests check the main results.
 
-### Step 4. Read the report
+### Step 4. Open the dashboard
+
+**Where:** [Dashboard/dashboard.html](Dashboard/dashboard.html) | **Details:** [Dashboard/dashboard.md](Dashboard/dashboard.md)
+
+The dashboard has ten interactive charts, including a world map that moves through time. GitHub shows HTML files as code, so download the file and open it in your browser. The notebook [covid_analysis.ipynb](Dashboard/covid_analysis.ipynb) checks the data and makes every chart.
+
+![World map of COVID-19 cases per million people](Dashboard/outputs/06_world_map.png)
+
+### Step 5. Read the report
 
 **Where:** [Report/covid19_report.pdf](Report/covid19_report.pdf)
 
@@ -114,10 +127,11 @@ CFR (case fatality rate) means deaths for every 100 recorded cases.
 
 ## Run it yourself
 
-1. Install the tools: `pip install pandas numpy matplotlib scipy notebook`
+1. Install the tools: `pip install pandas numpy matplotlib scipy plotly kaleido notebook`
 2. Open and run `Clean_Data/covid19_data_cleaning.ipynb`. It downloads the raw data by itself and saves the three clean files.
 3. Copy the three clean files into the `Analysis` folder.
 4. Open and run `Analysis/covid19_data_analysis.ipynb`.
+5. Open and run `Dashboard/covid_analysis.ipynb`. It needs Google Chrome to save the PNG charts.
 
 On Kaggle, add the three clean files as a dataset instead of doing step 3.
 
